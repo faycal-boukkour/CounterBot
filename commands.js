@@ -1,9 +1,8 @@
 import { REST, Routes, SlashCommandBuilder } from "discord.js";
 
-// TON TOKEN
 const TOKEN = process.env.TOKEN;
-const CLIENT_ID = "1442846554107940984";
-const GUILD_ID = "1433970404959191121";
+const CLIENT_ID = "1442846554107940984"; // ton client ID
+const GUILD_ID = "1433970404959191121"; // ton serveur de test (optionnel)
 
 // Liste des commandes
 const commands = [
@@ -13,25 +12,15 @@ const commands = [
         .setName("compter")
         .setDescription("Créer un compteur pour un rôle")
         .addStringOption(option =>
-            option.setName("type")
-                .setDescription("Type de salon")
-                .setRequired(true)
-                .addChoices(
-                    { name: "Salon textuel", value: "text" },
-                    { name: "Salon annonce", value: "announcement" }
-                )
-        )
-        .addStringOption(option =>
             option.setName("roleid")
                 .setDescription("ID du rôle à compter")
                 .setRequired(true)
         ),
 
-    // /forcer
+    // /actualiser
     new SlashCommandBuilder()
-        .setName("forcer")
+        .setName("actualiser")
         .setDescription("Mettre à jour tous les compteurs")
-
 ].map(cmd => cmd.toJSON());
 
 // Enregistrement
